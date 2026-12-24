@@ -16,6 +16,14 @@ flowchart TD
     H --> I[Athena report]
 ```
 
+## Seven-day integration run
+
+[GitHub Actions run](https://github.com/raj-singh005/aws-energy-lake/actions/runs/51609135988) · **336 distinct half-hour slots** · **7 daily partitions** · **6 automated tests passed**
+
+The backfill fetched 1–7 February 2024 from NESO. The verification script matched all 336 forecasts and actual values in Parquet against the raw JSON by UTC timestamp. The mean absolute forecast error was 7.71 gCO₂/kWh for this week. AWS service calls were simulated.
+
+![Daily mean carbon intensity, 1 to 7 February 2024](results.svg)
+
 ## Reproduce without AWS
 
 Use Python 3.11 in a fresh virtual environment.
@@ -26,7 +34,8 @@ python lake.py
 python lake.py
 python -m unittest -v test_lake
 # Optional historical backfill, up to 31 days at a time
-python lake.py --start 2024-02-01 --days 3
+python lake.py --start 2024-02-01 --days 7
+python verify_week.py
 ```
 
 | Measured on the 24 December 2026 intraday sample | Result |
