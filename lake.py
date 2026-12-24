@@ -96,6 +96,8 @@ def main():
         parser.error("Set --start for a range")
     first = args.start or date(2026,12,24)
     for offset in range(args.days):
+        if offset:
+            time.sleep(1)
         day = first+timedelta(days=offset)
         payload = fetch(day) if args.start else json.loads((ROOT/"sample.json").read_text())
         if args.bucket:
