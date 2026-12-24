@@ -21,3 +21,4 @@ jobs:
         run: |
           python lake.py --start 2024-02-01 --days 7
           python verify_week.py
+          python snapshot.py

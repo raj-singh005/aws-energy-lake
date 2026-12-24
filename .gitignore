@@ -2,3 +2,5 @@ lake/
 .venv/
 __pycache__/
 .env
+
+days.json
